@@ -12,7 +12,7 @@ const getShowDetails = async () => {
 
 const showHero = () => {
     document.querySelector(".hero").innerHTML = `
-        <img src="https://image.tmdb.org/t/p/original${show.backdrop_path}" alt="${show.name}" class="w-full h-105 bg-contain">
+        <img src="https://image.tmdb.org/t/p/original${show.backdrop_path}" alt="${show.name}" class="w-full h-90 sm:h-105 bg-contain">
     `
 }
 
@@ -46,7 +46,7 @@ const showOverview = () => {
     overview.innerHTML =  
     `
         <div class="bg-[#202634] rounded-lg pb-7 pl-2 pt-2 flex flex-col gap-3 justify-start">
-                <h3 class="text-[#EAB308] text-[16px] font-semibold">OVERVIEW</h3>
+                <h3 class="text-[#EAB308] text-[14px] sm:text-[16px] font-semibold">OVERVIEW</h3>
                 <p class="font-medium text-[12px] sm:text-[18px]">${show.overview}</p>
             </div>
     `;
@@ -55,7 +55,7 @@ const showOverview = () => {
 const showTagline = () => {
     const tagline = document.querySelector(".tagline");
     tagline.innerHTML = `
-    <h3 class="font-medium text-[20px] pb-3">Tagline</h3>
+    <h3 class="font-medium text-[16px] sm:text-[20px] pb-3">Tagline</h3>
     <p class="text-[#9CA3AF]">${show.tagline}</p>`;
 }
 
