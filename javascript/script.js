@@ -8,7 +8,7 @@ const getCard = (card) => {
     return `
     <div class="show flex gap-4 items-stretch">
         <img src="https://image.tmdb.org/t/p/w500${card.poster_path}" class="w-[20%] rounded-3xl" alt="${card.overview}">
-            <div class="details w-full flex flex-col justify-center gap-3">
+            <div class="details w-full flex flex-col justify-start gap-3">
                 <h3 class="text-white text-[24px] font-semibold">${card.name}</h3>
                 <p class="text-[#9CA3AF]">${card.first_air_date}</p>
                 <div class="rating flex gap-1 items-center">
@@ -16,7 +16,7 @@ const getCard = (card) => {
                     <img src="./imgs & icons/icons/star.svg" alt="star rating icon" class="w-3">
                 </div>
                 <p class="text-[#c4c8ce] text-[12px] sm:text-[16px]">${card.overview}</p>
-                <button class="w-full text-black bg-[#EAB308] rounded-lg py-2 hover:opacity-60 transition-all duration-300 cursor-pointer"><a href="./pages/details.html?id=${card.id}">View Details</a></button>
+                <a href="./pages/details.html?id=${card.id}" class="w-full text-black bg-[#EAB308] rounded-lg py-2 hover:opacity-60 transition-all duration-300 cursor-pointer flex justify-center items-center mt-auto">View Details</a>
             </div>
     </div>
     `
