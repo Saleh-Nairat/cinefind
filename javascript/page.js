@@ -109,7 +109,7 @@ const showShowInformation = () => {
         <div class="grid grid-cols-2 items-center">
             <div class="flex flex-col gap-1">
                 <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">RELEASE DATE</h4>
-                <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${map.get([date[1]])} ${date[2]}, ${date[0]}</h4>
+                <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${map.get(date[1])} ${date[2]}, ${date[0]}</h4>
                 <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">LANGUAGE</h4>
                 <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${show.spoken_languages[0].english_name}</h4>
                 <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">COUNTRY</h4>
