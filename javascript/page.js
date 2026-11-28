@@ -36,13 +36,13 @@ for(let i = 1 ; i <= 12 ; ++i){
             map[`0${i}`] = 'September';
             break;
         case 10:
-            map[`0${i}`] = 'October';
+            map[i] = 'October';
             break;
         case 11:
-            map[`0${i}`] = 'November';
+            map[i] = 'November';
             break;
         case 12:
-            map[`0${i}`] = 'December';
+            map[i] = 'December';
             break;
     }
 }
