@@ -132,7 +132,7 @@ const showProduction = () => {
     production.innerHTML = `
         <h3 class="text-[16px] sm:text-[20px] font-medium pb-3">Production</h3>
         <div class="flex gap-2 items-center">
-            <img src="https://image.tmdb.org/t/p/w500${show.production_companies[0].logo_path}" alt="${show.production_companies[0].name} company logo" class="w-22 h-22 rounded-2xl border-2">
+            <img src="https://image.tmdb.org/t/p/w500${show.production_companies[0].logo_path}" alt="${show.production_companies[0].name} company logo" class="w-22 h-22 rounded-2xl border border-[#a1a3a8]">
             <div class="flex flex-col gap-1">
                 <h4 class="font-medium text-[16px] sm:text-[18px]">${show.production_companies[0].name}</h4>
                 <h4 class="text-[#9CA3AF]">${show.production_companies[0].origin_country}</h4>

@@ -377,6 +377,9 @@
     border-top-style: var(--tw-border-style);
     border-top-width: 2px;
   }
+  .border-\[\#\] {
+    border-color: #;
+  }
   .border-\[\#a1a3a8\] {
     border-color: #a1a3a8;
   }
