@@ -5,6 +5,48 @@ const hero_section = document.querySelector(".hero");
 const params = new URLSearchParams(window.location.search);
 let show = null;
 
+const map = new Map();
+for(let i = 1 ; i <= 12 ; ++i){
+    switch (i) {
+        case 1:
+            map[`0${i}`] = 'January';
+            break;
+        case 2:
+            map[`0${i}`] = 'February';
+            break;
+        case 3:
+            map[`0${i}`] = 'March';
+            break;
+        case 4:
+            map[`0${i}`] = 'April';
+            break;
+        case 5:
+            map[`0${i}`] = 'May';
+            break;
+        case 6:
+            map[`0${i}`] = 'June';
+            break;
+        case 7:
+            map[`0${i}`] = 'July';
+            break;
+        case 8:
+            map[`0${i}`] = 'August';
+            break;
+        case 9:
+            map[`0${i}`] = 'September';
+            break;
+        case 10:
+            map[`0${i}`] = 'October';
+            break;
+        case 11:
+            map[`0${i}`] = 'November';
+            break;
+        case 12:
+            map[`0${i}`] = 'December';
+            break;
+    }
+}
+
 const getShowDetails = async () => {
     const { data } = await axios.get(`https://api.themoviedb.org/3/tv/${params.get('id')}?api_key=${api_key}`);
     return data;
@@ -59,12 +101,54 @@ const showTagline = () => {
     <p class="text-[#9CA3AF]">${show.tagline}</p>`;
 }
 
+const showShowInformation = () => {
+    const information = document.querySelector(".information");
+    const date = show.first_air_date.split('-');
+    information.innerHTML = `
+        <h3 class="text-[16px] sm:text-[20px] font-medium pb-3">Show Information</h3>
+        <div class="grid grid-cols-2 items-center">
+            <div class="flex flex-col gap-1">
+                <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">RELEASE DATE</h4>
+                <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${map[date[1]]} ${date[2]}, ${date[0]}</h4>
+                <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">LANGUAGE</h4>
+                <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${show.spoken_languages[0].english_name}</h4>
+                <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">COUNTRY</h4>
+                <h4 class="text-[12px] sm:text-[16px] font-medium">${show.production_countries[0].name}</h4>
+            </div>
+            <div class="flex flex-col gap-1">
+                <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">Number Of Seasons</h4>
+                <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${show.number_of_seasons}</h4>
+                <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">Number Of Episodes</h4>
+                <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${show.number_of_episodes}</h4>
+                <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">Vote Count</h4>
+                <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${show.vote_count}</h4>
+            </div>
+        </div>
+    `;
+}
+
+const showProduction = () => {
+    const production = document.querySelector(".production");
+    production.innerHTML = `
+        <h3 class="text-[16px] sm:text-[20px] font-medium pb-3">Production</h3>
+        <div class="flex gap-2 items-center">
+            <img src="https://image.tmdb.org/t/p/w500${show.production_companies[0].logo_path}" alt="${show.production_companies[0].name} company logo" class="w-22 h-22 rounded-2xl border-2">
+            <div class="flex flex-col gap-1">
+                <h4 class="font-medium text-[16px] sm:text-[18px]">${show.production_companies[0].name}</h4>
+                <h4 class="text-[#9CA3AF]">${show.production_companies[0].origin_country}</h4>
+            </div>
+        </div>
+    `;
+}
+
 const init = async () => {
     show = await getShowDetails();
     await showHero();
     await showCard(show);
     await showOverview();
     await showTagline();
+    await showShowInformation();
+    await showProduction();
 }
 
 init();
