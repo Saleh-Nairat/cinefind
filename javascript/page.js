@@ -106,7 +106,7 @@ const showShowInformation = () => {
     const date = show.first_air_date.split('-');
     information.innerHTML = `
         <h3 class="text-[16px] sm:text-[20px] font-medium pb-3">Show Information</h3>
-        <div class="grid grid-cols-2 items-center">
+        <div class="grid grid-cols-2 items-start">
             <div class="flex flex-col gap-1">
                 <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">RELEASE DATE</h4>
                 <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${map.get(date[1])} ${date[2]}, ${date[0]}</h4>
