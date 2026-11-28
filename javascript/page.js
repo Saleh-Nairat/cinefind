@@ -9,40 +9,40 @@ const map = new Map();
 for(let i = 1 ; i <= 12 ; ++i){
     switch (i) {
         case 1:
-            map[`0${i}`] = 'January';
+            map.set('01' , 'January');
             break;
         case 2:
-            map[`0${i}`] = 'February';
+            map.set('02' , 'February');
             break;
         case 3:
-            map[`0${i}`] = 'March';
+            map.set('03' , 'March');
             break;
         case 4:
-            map[`0${i}`] = 'April';
+            map.set('04' , 'April');
             break;
         case 5:
-            map[`0${i}`] = 'May';
+            map.set('05' , 'May');
             break;
         case 6:
-            map[`0${i}`] = 'June';
+            map.set('06' , 'June');
             break;
         case 7:
-            map[`0${i}`] = 'July';
+            map.set('07' , 'July');
             break;
         case 8:
-            map[`0${i}`] = 'August';
+            map.set('08' , 'August');
             break;
         case 9:
-            map[`0${i}`] = 'September';
+            map.set('09' , 'September');
             break;
         case 10:
-            map[i] = 'October';
+            map.set('10' , 'October');
             break;
         case 11:
-            map[i] = 'November';
+            map.set('11' , 'November');
             break;
         case 12:
-            map[i] = 'December';
+            map.set('12' , 'December');
             break;
     }
 }
@@ -109,7 +109,7 @@ const showShowInformation = () => {
         <div class="grid grid-cols-2 items-center">
             <div class="flex flex-col gap-1">
                 <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">RELEASE DATE</h4>
-                <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${map[date[1]]} ${date[2]}, ${date[0]}</h4>
+                <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${map.get([date[1]])} ${date[2]}, ${date[0]}</h4>
                 <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">LANGUAGE</h4>
                 <h4 class="text-[12px] sm:text-[16px] font-medium pb-3">${show.spoken_languages[0].english_name}</h4>
                 <h4 class="text-[#9CA3AF] text-[14px] sm:text-[16px]">COUNTRY</h4>
